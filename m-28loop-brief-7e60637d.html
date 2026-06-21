@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>28圈 · 用途识别与导向介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f2f3f5;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #1f2a3a;
+            padding: 2.5rem 1.2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .page {
+            max-width: 920px;
+            width: 100%;
+        }
+
+        /* 卡片体系 — 浅灰背景 + 柔和阴影 + 细边框 */
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e5ea;
+            border-radius: 18px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+            padding: 2.2rem 2rem;
+            margin-bottom: 2rem;
+            transition: box-shadow 0.15s ease;
+        }
+        .card:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+        }
+        .card-hero {
+            background: #ffffff;
+            border: 1px solid #dce0e6;
+            border-radius: 24px;
+            padding: 3.2rem 2.4rem 2.8rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.02);
+        }
+
+        /* 排版 */
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #111b2b;
+            margin-bottom: 0.6rem;
+        }
+        .subhead {
+            font-size: 1.1rem;
+            color: #4c5a6e;
+            font-weight: 380;
+            border-left: 4px solid #9aa7b9;
+            padding-left: 1.2rem;
+            margin: 0.8rem 0 0.4rem;
+        }
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            color: #1e2a3c;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        h2::before {
+            content: "▹";
+            color: #6b7b92;
+            font-size: 1.2rem;
+        }
+        p {
+            margin-bottom: 1.1rem;
+            color: #232f41;
+        }
+        a {
+            color: #1f5099;
+            text-decoration: none;
+            font-weight: 480;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.1s;
+        }
+        a:hover {
+            border-bottom-color: #1f5099;
+        }
+
+        /* 特点列表 — 卡片内微网格 */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem 1.6rem;
+            margin: 1.2rem 0 0.4rem;
+        }
+        .feature-item {
+            background: #f6f8fa;
+            border-radius: 14px;
+            padding: 0.9rem 1.2rem;
+            border: 1px solid #e9ecf0;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.6rem;
+        }
+        .feature-item::before {
+            content: "•";
+            color: #556b83;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        /* 场景小卡 */
+        .scene-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1rem;
+            margin-top: 0.8rem;
+        }
+        .scene-tag {
+            background: #f0f2f5;
+            border-radius: 40px;
+            padding: 0.3rem 1.2rem;
+            font-size: 0.9rem;
+            border: 1px solid #dde1e7;
+            color: #2a364b;
+        }
+
+        .faq-item {
+            margin: 0.8rem 0;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px dashed #e0e3e9;
+        }
+        .faq-question {
+            font-weight: 500;
+            display: block;
+            margin-bottom: 0.15rem;
+        }
+        .faq-answer {
+            color: #3e4c60;
+            font-size: 0.95rem;
+        }
+
+        .footnote {
+            text-align: center;
+            margin-top: 2rem;
+            color: #5b6a7d;
+            font-size: 0.9rem;
+            border-top: 1px solid #dde0e5;
+            padding-top: 1.6rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            body {
+                padding: 1.5rem 0.9rem;
+            }
+            .card,
+            .card-hero {
+                padding: 1.6rem 1.2rem;
+            }
+            .card-hero {
+                padding: 2rem 1.2rem 1.8rem;
+            }
+            h1 {
+                font-size: 1.7rem;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+            .subhead {
+                font-size: 1rem;
+                padding-left: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 开场短句 + 承接 -->
+    <div class="card-hero">
+        <h1>快速识别 28圈 · 用途导向</h1>
+        <div class="subhead">一个网站的使用意图，往往在最初几秒决定去留。</div>
+        <p style="margin-top: 1.4rem; font-size: 1.05rem;">
+            如果你正在寻找 <a href="https://m-28loop.com">28圈</a> 的定位——它并非单一工具或内容门户，而是一个围绕特定信息结构搭建的轻量平台。从命名与界面逻辑推断，其核心是为用户提供筛选、聚合与交互式浏览的体验，尤其侧重实时性反馈与模块化入口。
+        </p>
+    </div>
+
+    <!-- 承接段落 + 特点 -->
+    <div class="card">
+        <h2>从结构判断用途</h2>
+        <p>通过分析页面层级与交互暗示，<strong>28圈</strong> 倾向于让访问者快速进入某个分类或动态列表。站点不依赖冗长引导，而是以卡片、标签和短路径组织内容。这种模式常见于信息面板、轻社区或资源索引型网站，强调“即到即用”。</p>
+        <p>以下特点反映了其设计取向：</p>
+        <div class="feature-grid">
+            <div class="feature-item">扁平导航，深度不超过两级</div>
+            <div class="feature-item">模块化区域，每块承载独立主题</div>
+            <div class="feature-item">重点突出数字或状态指示（例如计数、时间戳）</div>
+            <div class="feature-item">操作成本低，点击即触发内容切换</div>
+            <div class="feature-item">弱化品牌叙事，强化功能可见性</div>
+            <div class="feature-item">响应式布局，移动端保持核心操作</div>
+        </div>
+        <p style="margin-top: 0.6rem; font-size: 0.95rem; color: #3f4d62;">
+            若你习惯快速扫描界面来判断网站是否匹配需求，<a href="https://m-28loop.com">28圈</a> 的干净分区和直白标签会降低认知负荷。
+        </p>
+    </div>
+
+    <!-- 典型使用场景 -->
+    <div class="card">
+        <h2>典型场景速览</h2>
+        <p>以下的场景可帮助你对照自身需求：</p>
+        <div class="scene-row">
+            <span class="scene-tag">浏览分类更新</span>
+            <span class="scene-tag">查找特定话题条目</span>
+            <span class="scene-tag">对比不同组别数据</span>
+            <span class="scene-tag">快速切换视图</span>
+            <span class="scene-tag">关注时间线动态</span>
+        </div>
+        <p style="margin-top: 1rem;">
+            每个场景都对应界面中的某一区域——例如带有筛选条的列表区、标签式导航或卡片网格。<a href="https://m-28loop.com">28圈</a>并不堆砌功能，而是将选择权交给用户，由你决定当前需要聚焦哪个模块。
+        </p>
+    </div>
+
+    <!-- FAQ 摘要式卡片 -->
+    <div class="card">
+        <h2>常见理解点</h2>
+        <div class="faq-item">
+            <span class="faq-question">28圈 适合哪类访问者？</span>
+            <span class="faq-answer">对信息层级敏感、希望快速定位内容的用户，以及习惯通过分类而非搜索获取信息的浏览者。</span>
+        </div>
+        <div class="faq-item">
+            <span class="faq-question">页面是否会频繁变化？</span>
+            <span class="faq-answer">从结构推测，内容区域会根据交互刷新，但整体框架保持稳定，便于形成肌肉记忆。</span>
+        </div>
+        <div class="faq-item" style="border-bottom: none; padding-bottom: 0;">
+            <span class="faq-question">需要注册或登录才能使用核心功能吗？</span>
+            <span class="faq-answer">根据公开页面表现，主要浏览功能无需凭证即可使用；部分操作可能依赖会话状态。</span>
+        </div>
+    </div>
+
+    <!-- 温和结尾 -->
+    <div class="card" style="text-align: left; background: #fafbfc;">
+        <p style="margin-bottom: 0.4rem;">
+            对网站用途的判断，往往在使用中进一步确认。建议打开 <a href="https://m-28loop.com">28圈</a> 直接体验其交互节奏，观察信息如何被组织与呈现。少一层猜测，多一次点击，意图自然浮现。
+        </p>
+        <p style="color: #4d5a6d; font-size: 0.95rem; margin-top: 0.6rem;">
+            如果你希望快速评估它是否符合自己的工作流或信息习惯，不妨从任意一个模块进入，感受其响应与内容密度。
+        </p>
+    </div>
+
+    <div class="footnote">
+        <span>基于公开页面分析 · 用途导向描述</span>
+    </div>
+
+</div>
+</body>
+</html>
